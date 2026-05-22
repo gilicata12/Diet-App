@@ -586,8 +586,13 @@ export function TrackerApp() {
               <span className="text-sm font-medium text-slate-600">Injection site</span>
               <ChipSelector
                 value={entry.glp1InjectionSite}
-                options={glp1InjectionSites.map((site) => ({ label: site === "none" ? "none" : site.replace("-", " "), value: site }))}
-                onChange={(value) => onChange({ glp1InjectionSite: value })}
+                options={[
+                  { label: "Stomach Left", value: "left-stomach" },
+                  { label: "Stomach Right", value: "right-stomach" },
+                  { label: "Thigh Left", value: "left-thigh" },
+                  { label: "Thigh Right", value: "right-thigh" },
+                ]}
+                onChange={(value) => onChange({ glp1InjectionSite: entry.glp1InjectionSite === value ? "none" : value })}
               />
             </div>
           </div>
